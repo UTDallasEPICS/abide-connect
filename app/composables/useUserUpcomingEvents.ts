@@ -195,7 +195,6 @@ export function clearUserUpcomingEventsCache(userId?: string) {
     return
   }
 
-  const next = { ...cache.value }
-  delete next[userId]
+  const { [userId]: _removed, ...next } = cache.value
   cache.value = next
 }

@@ -12,11 +12,20 @@
       <!-- Prev arrow -->
       <button
         type="button"
-        @click="shiftWeek(-1)"
         class="shrink-0 p-1 text-gray-300 dark:text-gray-600 hover:text-teal-700 dark:hover:text-teal-500"
         aria-label="Previous week"
+        @click="shiftWeek(-1)"
       >
-        <svg xmlns="http://www.w3.org/2000/svg" class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+        <svg
+          xmlns="http://www.w3.org/2000/svg"
+          class="w-5 h-5"
+          viewBox="0 0 24 24"
+          fill="none"
+          stroke="currentColor"
+          stroke-width="2.5"
+          stroke-linecap="round"
+          stroke-linejoin="round"
+        >
           <polyline points="15 18 9 12 15 6" />
         </svg>
       </button>
@@ -27,11 +36,11 @@
           v-for="day in weekDays"
           :key="day.dateString"
           type="button"
-          @click="selectDay(day)"
           class="flex flex-col items-center justify-center gap-1 rounded-md px-2 py-2.5 min-w-[42px]"
           :class="isSelected(day)
             ? 'bg-teal-700 dark:bg-teal-600'
             : 'hover:bg-teal-50 dark:hover:bg-teal-950'"
+          @click="selectDay(day)"
         >
           <span
             class="text-xl font-semibold leading-none"
@@ -51,11 +60,20 @@
       <!-- Next arrow -->
       <button
         type="button"
-        @click="shiftWeek(1)"
         class="shrink-0 p-1 text-gray-300 dark:text-gray-600 hover:text-teal-700 dark:hover:text-teal-500"
         aria-label="Next week"
+        @click="shiftWeek(1)"
       >
-        <svg xmlns="http://www.w3.org/2000/svg" class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+        <svg
+          xmlns="http://www.w3.org/2000/svg"
+          class="w-5 h-5"
+          viewBox="0 0 24 24"
+          fill="none"
+          stroke="currentColor"
+          stroke-width="2.5"
+          stroke-linecap="round"
+          stroke-linejoin="round"
+        >
           <polyline points="9 18 15 12 9 6" />
         </svg>
       </button>
