@@ -28,6 +28,10 @@ prisma/dev.db
 
 .vscode/*
 /prisma/generated/
+# The client's old location, before it moved to prisma/generated. A stale copy
+# left on a dev machine must never be committed — delete it, since Nitro still
+# auto-imports everything under server/utils.
+/server/utils/generated/
 
 # Capacitor: written by capacitor.config.ts on every `cap` command
 capacitor/www/server-url.js

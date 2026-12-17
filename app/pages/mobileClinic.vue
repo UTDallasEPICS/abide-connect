@@ -1,10 +1,10 @@
 <template>
-  <!--
-    Plain, unstyled wrapper: the single template root eslint asks for. It must
-    stay free of transforms/filters, which would become the containing block
-    for the `fixed` children below and break both the map box and the sheet.
-  -->
   <div>
+    <!--
+      Plain, unstyled wrapper: the single template root eslint asks for. It must
+      stay free of transforms/filters, which would become the containing block
+      for the `fixed` children below and break both the map box and the sheet.
+    -->
     <!-- Map Section -->
     <div
       id="mapbox"

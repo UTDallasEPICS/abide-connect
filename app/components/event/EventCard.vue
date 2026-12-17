@@ -30,17 +30,26 @@ const props = defineProps({
   },
 })
 
-// Decorative placeholder avatars — random 2-letter initials, no attendee
-// data required. Count tracks "going" (capped at 3).
+// Decorative placeholder avatars — 2-letter initials, no attendee data
+// required. Count tracks "going" (capped at 3). The letters look random but
+// are derived from the card's URL: Math.random() would pick different letters
+// during SSR and hydration, which is a hydration mismatch on every card.
 const ALPHABET = 'ABCDEFGHIJKLMNOPQRSTUVWXYZ'
-function randomInitials() {
-  const a = ALPHABET[Math.floor(Math.random() * ALPHABET.length)]
-  const b = ALPHABET[Math.floor(Math.random() * ALPHABET.length)]
-  return a + b
+function hashString(value) {
+  let hash = 2166136261
+  for (let i = 0; i < value.length; i++) {
+    hash ^= value.charCodeAt(i)
+    hash = Math.imul(hash, 16777619)
+  }
+  return hash >>> 0
+}
+function placeholderInitials(seed) {
+  const hash = hashString(seed)
+  return ALPHABET[hash % 26] + ALPHABET[Math.floor(hash / 26) % 26]
 }
 const avatarInitials = computed(() => {
   const count = Math.min(3, props.going)
-  return Array.from({ length: count }, () => randomInitials())
+  return Array.from({ length: count }, (_, index) => placeholderInitials(`${props.url}#${index}`))
 })
 
 // See app/composables/useEventImageProvider.ts — images served by the API

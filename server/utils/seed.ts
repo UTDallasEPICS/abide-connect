@@ -8,8 +8,8 @@ import type {
   Certification,
   UserRole,
   VolunteerArea,
-} from '~~/prisma/generated/client'
-import { PrismaClient } from '~~/prisma/generated/client'
+} from '../../prisma/generated/client.ts'
+import { PrismaClient } from '../../prisma/generated/client.ts'
 import { PrismaBetterSqlite3 } from '@prisma/adapter-better-sqlite3'
 
 /**

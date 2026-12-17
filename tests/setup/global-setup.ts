@@ -38,7 +38,7 @@ export async function setup() {
       db.exec(sql)
     }
     catch (error) {
-      throw new Error(`Migration ${migration} failed to apply: ${(error as Error).message}`)
+      throw new Error(`Migration ${migration} failed to apply: ${(error as Error).message}`, { cause: error })
     }
   }
 

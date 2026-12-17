@@ -450,6 +450,7 @@ useNavActions(() => {
 // wrapper at all.
 const cardClass = 'rounded-2xl bg-white shadow-sm dark:bg-gray-800'
 </script>
+
 <template>
   <div class="flex flex-1 flex-col bg-white dark:bg-gray-900">
     <!-- Loading State -->
@@ -996,6 +997,7 @@ const cardClass = 'rounded-2xl bg-white shadow-sm dark:bg-gray-800'
     />
   </div>
 </template>
+
 <style scoped>
 /*
  * Hero grid: mobile keeps the natural reading order (title, then image,
@@ -1035,5 +1037,4 @@ const cardClass = 'rounded-2xl bg-white shadow-sm dark:bg-gray-800'
 #map :deep(.maplibregl-canvas) {
   border-radius: inherit;
 }
-
 </style>
