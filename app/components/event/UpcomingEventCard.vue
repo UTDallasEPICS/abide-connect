@@ -1,5 +1,5 @@
 <script setup>
-const props = defineProps({
+defineProps({
   url: {
     type: String,
     required: true,
@@ -24,8 +24,9 @@ const props = defineProps({
     type: String,
     required: true,
   },
-});
+})
 </script>
+
 <template>
   <NuxtLink
     :to="url"
@@ -35,7 +36,10 @@ const props = defineProps({
     <div
       class="pointer-events-none absolute right-3 top-3 z-10 flex h-6 w-6 items-center justify-center rounded-full bg-white/95 opacity-0 shadow-sm transition-opacity duration-100 ease-out group-hover:opacity-100"
     >
-      <Icon name="heroicons:arrow-up-right-20-solid" class="h-3.5 w-3.5 text-gray-700" />
+      <Icon
+        name="heroicons:arrow-up-right-20-solid"
+        class="h-3.5 w-3.5 text-gray-700"
+      />
     </div>
     <!-- Image with date badge -->
     <div class="relative w-full aspect-[21/9] overflow-hidden">
@@ -44,7 +48,7 @@ const props = defineProps({
         :alt="title"
         draggable="false"
         class="h-full w-full select-none object-cover"
-      />
+      >
       <div
         class="absolute left-3 top-3 flex w-12 select-none flex-col items-center rounded-lg border border-gray-100 bg-white/90 py-1 backdrop-blur-lg"
       >
@@ -58,7 +62,10 @@ const props = defineProps({
     <div class="space-y-1 px-3 py-6">
       <h3 class="truncate text-sm font-semibold text-gray-900">{{ title }}</h3>
       <p class="flex items-center gap-1 text-xs font-normal text-gray-500">
-        <Icon name="heroicons:map-pin-20-solid" class="h-3.5 w-3.5 shrink-0" />
+        <Icon
+          name="heroicons:map-pin-20-solid"
+          class="h-3.5 w-3.5 shrink-0"
+        />
         <span class="truncate">{{ location }}</span>
       </p>
     </div>

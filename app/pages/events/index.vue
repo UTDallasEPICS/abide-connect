@@ -1,28 +1,28 @@
 <script setup lang="ts">
-import UpcomingEventCard from '~/components/event/UpcomingEventCard.vue';
-import SecondaryEventCard from '~/components/event/SecondaryEventCard.vue';
-import SecondaryEventCardSkeleton from '~/components/event/SecondaryEventCardSkeleton.vue';
-import WeekCalendar from '~/components/WeekCalendar.vue';
-import { zonedDateKey } from '#shared/utils/eventTime';
+import UpcomingEventCard from '~/components/event/UpcomingEventCard.vue'
+import SecondaryEventCard from '~/components/event/SecondaryEventCard.vue'
+import SecondaryEventCardSkeleton from '~/components/event/SecondaryEventCardSkeleton.vue'
+import WeekCalendar from '~/components/WeekCalendar.vue'
+import { zonedDateKey } from '#shared/utils/eventTime'
 
 interface UpcomingEvent {
-  id: string;
-  title: string;
-  url: string;
-  image: string;
-  day: string;
-  month: string;
-  location: string;
-  going: number;
-  startTime: string;
+  id: string
+  title: string
+  url: string
+  image: string
+  day: string
+  month: string
+  location: string
+  going: number
+  startTime: string
 }
 
 function onSeeAllYourEventsClick() {
-  navigateTo('/volunteer');
+  navigateTo('/volunteer')
 }
 
 function onSeeAllWeekEventsClick() {
-  navigateTo('/events/list');
+  navigateTo('/events/list')
 }
 
 // --- Events Today (also powers the carousel) ---
@@ -32,23 +32,23 @@ const {
   error: todayFetchError,
 } = await useFetch<UpcomingEvent[]>('/api/events/today', {
   query: { limit: 20 },
-});
-const todayError = computed(() => !!todayFetchError.value);
+})
+const todayError = computed(() => !!todayFetchError.value)
 
 // --- Your Events ---
-const headers = useRequestHeaders(['cookie']);
-const { data: user } = await useFetch('/api/user/me', { headers });
+const headers = useRequestHeaders(['cookie'])
+const { data: user } = await useFetch('/api/user/me', { headers })
 
-const showYourEventsSection = computed(() => !!user.value);
+const showYourEventsSection = computed(() => !!user.value)
 
 const {
   data: yourEventsRaw,
   pending: yourEventsPending,
   error: yourEventsFetchError,
-} = useUserUpcomingEvents(user);
+} = useUserUpcomingEvents(user)
 
 const yourEvents = computed(() =>
-  yourEventsRaw.value.map((e) => ({
+  yourEventsRaw.value.map(e => ({
     id: e.id,
     title: e.title,
     url: `/events/${e.id}`,
@@ -57,20 +57,20 @@ const yourEvents = computed(() =>
       : '/images/default-event.jpg',
     startTime: e.startTime,
     location: e.address ?? '',
-  }))
-);
-const yourEventsError = computed(() => !!yourEventsFetchError.value);
+  })),
+)
+const yourEventsError = computed(() => !!yourEventsFetchError.value)
 
 const showYourEventsBlock = computed(
   () =>
-    showYourEventsSection.value &&
-    (yourEventsPending.value || yourEventsError.value || yourEvents.value.length > 0)
-);
-const showYourEventsSkeleton = computed(() => yourEventsPending.value && yourEvents.value.length === 0);
+    showYourEventsSection.value
+    && (yourEventsPending.value || yourEventsError.value || yourEvents.value.length > 0),
+)
+const showYourEventsSkeleton = computed(() => yourEventsPending.value && yourEvents.value.length === 0)
 
 // --- Cancel RSVP ---
 function handleCancelRsvp(eventId: string) {
-  navigateTo(`/events/${eventId}`);
+  navigateTo(`/events/${eventId}`)
 }
 
 // --- Events This Week ---
@@ -80,13 +80,13 @@ const {
   error: weekFetchError,
 } = await useFetch<UpcomingEvent[]>('/api/events/week', {
   query: { limit: 20 },
-});
-const weekError = computed(() => !!weekFetchError.value);
-const showTodaySkeleton = computed(() => todayPending.value && !todayEvents.value?.length);
-const showWeekSkeleton = computed(() => weekPending.value && !weekEvents.value?.length);
+})
+const weekError = computed(() => !!weekFetchError.value)
+const showTodaySkeleton = computed(() => todayPending.value && !todayEvents.value?.length)
+const showWeekSkeleton = computed(() => weekPending.value && !weekEvents.value?.length)
 
 // --- Week Calendar: selected day + events happening that day ---
-const selectedDate = ref(new Date());
+const selectedDate = ref(new Date())
 
 const { data: dayEvents, pending: dayEventsPending } = await useFetch<UpcomingEvent[]>(
   '/api/events/by-day',
@@ -95,9 +95,8 @@ const { data: dayEvents, pending: dayEventsPending } = await useFetch<UpcomingEv
     // string in the same zone, and the two have to name the same day.
     query: computed(() => ({ date: zonedDateKey(selectedDate.value) })),
     watch: [selectedDate],
-  }
-);
-
+  },
+)
 </script>
 
 <template>
@@ -105,11 +104,16 @@ const { data: dayEvents, pending: dayEventsPending } = await useFetch<UpcomingEv
     <!-- Today's Events (carousel) -->
     <section class="mb-8">
       <div class="flex items-center justify-between mb-2">
-        <h3 class="uppercase text-gray-900 dark:text-gray-100">Today's Events</h3>
+        <h3 class="uppercase text-gray-900 dark:text-gray-100">
+          Today's Events
+        </h3>
       </div>
 
       <!-- Loading skeleton -->
-      <div v-if="showTodaySkeleton" class="aspect-[21/9] w-full animate-pulse rounded-2xl bg-gray-200" />
+      <div
+        v-if="showTodaySkeleton"
+        class="aspect-[21/9] w-full animate-pulse rounded-2xl bg-gray-200"
+      />
       <!-- Error state -->
       <div
         v-else-if="todayError && !todayEvents?.length"
@@ -127,11 +131,11 @@ const { data: dayEvents, pending: dayEventsPending } = await useFetch<UpcomingEv
       <!-- Carousel -->
       <UCarousel
         v-else-if="todayEvents?.length"
+        v-slot="{ item }"
         loop
         dots
         :items="todayEvents"
         :autoplay="{ delay: 6000 }"
-        v-slot="{ item }"
         :ui="{
           dots: 'relative -mt-4 gap-1.5',
           dot: 'w-2 h-2 rounded-full bg-gray-300 data-[state=active]:bg-gray-900 transition-colors',
@@ -149,13 +153,22 @@ const { data: dayEvents, pending: dayEventsPending } = await useFetch<UpcomingEv
     </section>
 
     <!-- Week Calendar (temporarily disabled) -->
-    <section v-if="false" class="mb-8">
+    <section
+      v-if="false"
+      class="mb-8"
+    >
       <WeekCalendar v-model="selectedDate" />
 
       <!-- Events for the selected day -->
       <div class="mt-4 space-y-2">
-        <div v-if="dayEventsPending" class="flex flex-col gap-3">
-          <SecondaryEventCardSkeleton v-for="n in 3" :key="n" />
+        <div
+          v-if="dayEventsPending"
+          class="flex flex-col gap-3"
+        >
+          <SecondaryEventCardSkeleton
+            v-for="n in 3"
+            :key="n"
+          />
         </div>
         <div
           v-else-if="!dayEvents?.length"
@@ -166,8 +179,8 @@ const { data: dayEvents, pending: dayEventsPending } = await useFetch<UpcomingEv
         <SecondaryEventCard
           v-for="event in dayEvents"
           v-else
-          :key="event.id"
           :id="event.id"
+          :key="event.id"
           :url="event.url"
           :image="event.image"
           :start-time="event.startTime"
@@ -180,9 +193,14 @@ const { data: dayEvents, pending: dayEventsPending } = await useFetch<UpcomingEv
     </section>
 
     <!-- Your Events -->
-    <section v-if="showYourEventsBlock" class="mb-8">
+    <section
+      v-if="showYourEventsBlock"
+      class="mb-8"
+    >
       <div class="flex items-center justify-between mb-2">
-        <h3 class="uppercase text-gray-900 dark:text-gray-100">Your Events</h3>
+        <h3 class="uppercase text-gray-900 dark:text-gray-100">
+          Your Events
+        </h3>
         <UButton
           v-if="!showYourEventsSkeleton"
           color="neutral"
@@ -191,22 +209,37 @@ const { data: dayEvents, pending: dayEventsPending } = await useFetch<UpcomingEv
           class="flex items-center gap-1.5 rounded-full bg-transparent px-3.5 py-1.5 text-gray-900 dark:text-gray-100 border-gray-300 dark:border-gray-600"
           @click="onSeeAllYourEventsClick"
         >
-          <UIcon name="i-lucide-search" class="w-4 h-4" />
+          <UIcon
+            name="i-lucide-search"
+            class="w-4 h-4"
+          />
           <span>See All</span>
         </UButton>
       </div>
 
-      <div v-if="showYourEventsSkeleton" class="flex flex-col gap-3">
-        <SecondaryEventCardSkeleton v-for="n in 2" :key="n" />
+      <div
+        v-if="showYourEventsSkeleton"
+        class="flex flex-col gap-3"
+      >
+        <SecondaryEventCardSkeleton
+          v-for="n in 2"
+          :key="n"
+        />
       </div>
-      <p v-else-if="yourEventsError && yourEvents.length === 0" class="text-red-600 text-sm">
+      <p
+        v-else-if="yourEventsError && yourEvents.length === 0"
+        class="text-red-600 text-sm"
+      >
         Failed to load your events. Please try again later.
       </p>
-      <div v-else class="flex flex-col gap-3">
+      <div
+        v-else
+        class="flex flex-col gap-3"
+      >
         <SecondaryEventCard
           v-for="item in yourEvents"
-          :key="item.id"
           :id="item.id"
+          :key="item.id"
           :url="item.url"
           :title="item.title"
           :image="item.image"
@@ -217,11 +250,12 @@ const { data: dayEvents, pending: dayEventsPending } = await useFetch<UpcomingEv
       </div>
     </section>
 
-
     <!-- Events This Week -->
     <section class="mb-8">
       <div class="flex items-center justify-between mb-2">
-        <h3 class="uppercase text-gray-900 dark:text-gray-100">Events This Week</h3>
+        <h3 class="uppercase text-gray-900 dark:text-gray-100">
+          Events This Week
+        </h3>
         <UButton
           v-if="!showWeekSkeleton"
           color="neutral"
@@ -230,25 +264,44 @@ const { data: dayEvents, pending: dayEventsPending } = await useFetch<UpcomingEv
           class="flex items-center gap-1.5 rounded-full bg-transparent px-3.5 py-1.5 text-gray-900 dark:text-gray-100 border-gray-300 dark:border-gray-600"
           @click="onSeeAllWeekEventsClick"
         >
-          <UIcon name="i-lucide-search" class="w-4 h-4" />
+          <UIcon
+            name="i-lucide-search"
+            class="w-4 h-4"
+          />
           <span>See All</span>
         </UButton>
       </div>
 
-      <div v-if="showWeekSkeleton" class="flex flex-col gap-3">
-        <SecondaryEventCardSkeleton v-for="n in 3" :key="n" />
+      <div
+        v-if="showWeekSkeleton"
+        class="flex flex-col gap-3"
+      >
+        <SecondaryEventCardSkeleton
+          v-for="n in 3"
+          :key="n"
+        />
       </div>
-      <p v-else-if="weekError && !weekEvents?.length" class="text-red-600 text-sm">
+      <p
+        v-else-if="weekError && !weekEvents?.length"
+        class="text-red-600 text-sm"
+      >
         Failed to load this week's events. Please try again later.
       </p>
-      <p v-else-if="!weekEvents?.length" class="text-gray-400 font-normal">
+      <p
+        v-else-if="!weekEvents?.length"
+        class="text-gray-400 font-normal"
+      >
         No event this week
       </p>
-      <div v-else class="flex flex-col gap-3 transition-opacity duration-150" :class="weekPending ? 'opacity-70' : 'opacity-100'">
+      <div
+        v-else
+        class="flex flex-col gap-3 transition-opacity duration-150"
+        :class="weekPending ? 'opacity-70' : 'opacity-100'"
+      >
         <SecondaryEventCard
           v-for="item in weekEvents"
-          :key="item.id"
           :id="item.id"
+          :key="item.id"
           :url="item.url"
           :title="item.title"
           :image="item.image"
